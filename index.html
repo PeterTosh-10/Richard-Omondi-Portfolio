@@ -5,7 +5,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
 <style>
-/* Layout: cinematic dark one-pager. Hero + About share one video-backed section; the rest are quiet editorial bands.
+/* Layout: cinematic dark one-pager. Hero + About share one image-backed section; the rest are quiet editorial bands.
    Palette is pulled from the profile photo: tassel red, stole magenta, stole gold. */
 :root{
   --bg:#0c0c0f; --bg2:#131318; --card:#18181f;
@@ -53,7 +53,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .nav nav a.hire:hover{filter:brightness(1.1);color:var(--accent-ink)}
 @media(max-width:720px){.brand span{display:none}.nav nav a:not(.hire){padding:.5rem .55rem;font-size:.82rem}}
 
-/* HOME & ABOUT with video */
+/* HOME & ABOUT with image */
 #home{position:relative;isolation:isolate;overflow:hidden;color:#f4f1ec;
   --fg:#f4f1ec;--muted:#c4c0ca;--line:rgba(244,241,236,.22);--accent:#ee3b33;--card:rgba(18,18,24,.62);--scrim:rgba(8,8,11,.3)}
 #home>.wrap{position:relative;z-index:1}
@@ -63,7 +63,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .bg .g2{width:40vw;height:40vw;right:-6vw;top:12vw;background:var(--magenta);animation-delay:-8s}
 .bg .g3{width:34vw;height:34vw;left:30vw;bottom:-14vw;background:var(--gold);opacity:.28;animation-delay:-14s}
 @keyframes drift{to{transform:translate(6vw,5vw) scale(1.15)}}
-.bg video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.bg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;opacity:.12}
 .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,var(--scrim),rgba(8,8,11,.45) 70%,rgba(8,8,11,.6))}
 .hero{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(1.5rem,4vw,4rem);align-items:center;padding-block:clamp(2.5rem,6vw,5.5rem)}
 .hero h1{font-size:clamp(3rem,8.2vw,7rem);font-weight:800;margin:1rem 0 1.1rem}
@@ -95,7 +95,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 @keyframes blink{50%{opacity:.15}}
 .cap{position:absolute;left:14px;bottom:14px;right:14px;font-family:var(--f-mono);font-size:.7rem;letter-spacing:.08em;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.85);display:flex;justify-content:space-between;gap:1rem}
 
-/* about inside the same video section */
+/* about inside the same image section */
 .about{padding-block:clamp(2.5rem,5vw,4.5rem) clamp(3rem,6vw,5.5rem);border-top:1px solid var(--line)}
 .about-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(1.5rem,4vw,4rem)}
 .about h2{font-size:clamp(2rem,4.2vw,3.2rem);margin:.9rem 0 1.2rem}
@@ -269,9 +269,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem
 <section id="home" aria-label="Home and About">
   <div class="bg" aria-hidden="true">
     <div class="glow g1"></div><div class="glow g2"></div><div class="glow g3"></div>
-    <video id="bgvid" autoplay muted loop playsinline preload="auto" tabindex="-1">
-      <source src="My%20Demo%20reel%202019-%202020%20-%20Rich%20Omondi%20%28720p%2C%20h264%29.mp4" type="video/mp4">
-    </video>
+    <img src="Profile%20pic.jpeg" alt="">
   </div>
 
   <div class="wrap">
@@ -560,13 +558,6 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem
     requestAnimationFrame(tick);
   }
   if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) requestAnimationFrame(tick);
-
-  /* background video: hide it if the file is missing so the gradient shows */
-  var vid = document.getElementById('bgvid');
-  var src = vid.querySelector('source');
-  src.addEventListener('error', function(){ vid.style.display = 'none'; });
-  vid.addEventListener('error', function(){ vid.style.display = 'none'; });
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { vid.removeAttribute('autoplay'); vid.pause && vid.pause(); }
 
   /* CV viewer */
   var modal = document.getElementById('cvModal');
